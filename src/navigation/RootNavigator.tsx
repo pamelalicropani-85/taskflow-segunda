@@ -11,6 +11,7 @@ import {
   setUserPhoto,
 } from '../features/auth/authSlice'
 
+import { setTasks } from '../features/tasks/tasksSlice'
 import AuthStack from './AuthStack'
 import TabNavigator from './TabNavigator'
 import { getUserProfile } from '../services/profile/profileService';
@@ -42,6 +43,8 @@ const RootNavigator = () => {
         Alert.alert("Error","No se pudo obtener el perfil.")
       } 
       } else {
+        // Limpiamos las tareas para que el próximo usuario no vea las del anterior
+        dispatch(setTasks([]))
         dispatch(setUser(null))
       }
     })

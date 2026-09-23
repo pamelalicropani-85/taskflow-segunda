@@ -1,6 +1,13 @@
 import {getApps, initializeApp} from 'firebase/app'
-import {getAuth} from '@firebase/auth'
+import {
+  getAuth,
+  initializeAuth,
+  getReactNativePersistence,
+  type Auth,
+} from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import { Platform } from 'react-native'
 
 const firebaseConfig = {
   apiKey: "AIzaSyAoYmEsWIqpTef7sayGKpbHAFLdSzO-Ghw",
@@ -16,7 +23,21 @@ const app =
  ? initializeApp(firebaseConfig)
  : getApps()[0]
 
-export const auth = getAuth (app)
+// En mobile guardamos la sesión en AsyncStorage para que persista al cerrar la app.
+// initializeAuth solo puede llamarse una vez (falla en Fast Refresh), por eso el fallback a getAuth.
+const createAuth = (): Auth => {
+  if (Platform.OS === 'web') return getAuth(app)
+
+  try {
+    return initializeAuth(app, {
+      persistence: getReactNativePersistence(AsyncStorage),
+    })
+  } catch {
+    return getAuth(app)
+  }
+}
+
+export const auth = createAuth()
 export const db = getFirestore(app)
 
 export default app

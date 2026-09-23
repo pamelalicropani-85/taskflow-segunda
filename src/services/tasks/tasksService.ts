@@ -11,7 +11,7 @@ import {
 } from 'firebase/firestore'
 
 import { db } from '../../config/firebase'
-import type { Task } from '../../types'
+import { CATEGORIES, DUE_DATES, type Task } from '../../types'
 
 export type NewTaskData = Omit<Task, 'id'>
 
@@ -28,29 +28,37 @@ export const createTask = async (
 
 export const subscribeToTasks = (
   userId: string,
-  callback: (tasks: Task[]) => void
+  callback: (tasks: Task[]) => void,
+  onError?: (error: Error) => void
 ) => {
   const tasksQuery = query(
     collection(db, 'tasks'),
     where('userId', '==', userId)
   )
 
-  return onSnapshot(tasksQuery, (snapshot) => {
-    const tasks: Task[] = snapshot.docs.map((document) => {
-      const data = document.data()
+  return onSnapshot(
+    tasksQuery,
+    (snapshot) => {
+      const tasks: Task[] = snapshot.docs.map((document) => {
+        const data = document.data()
 
-      return {
-        id: document.id,
-        title: data.title,
-        description: data.description,
-        category: data.category,
-        date: data.date,
-        completed: data.completed,
-      }
-    })
+        return {
+          id: document.id,
+          title: data.title ?? '',
+          description: data.description ?? '',
+          category: data.category in CATEGORIES ? data.category : 'personal',
+          date: data.date in DUE_DATES ? data.date : 'today',
+          completed: Boolean(data.completed),
+        }
+      })
 
-    callback(tasks)
-  })
+      callback(tasks)
+    },
+    (error) => {
+      console.error('Error al leer tareas:', error)
+      onError?.(error)
+    }
+  )
 }
 
 export const updateTaskStatus = async (

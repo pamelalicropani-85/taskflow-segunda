@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react'
-import { View, Text, FlatList, StyleSheet, Image, TouchableOpacity } from 'react-native'
+import { View, Text, FlatList, StyleSheet, Image, TouchableOpacity, Alert } from 'react-native'
 
 import { Task } from '../../types'
 import { spacing, colors, screenStyles } from '../../theme'
@@ -50,6 +50,9 @@ const TasksScreen = ({ navigation }: Props) => {
       user.uid,
       (tasks) => {
         dispatch(setTasks(tasks))
+      },
+      () => {
+        Alert.alert('Error', 'No se pudieron cargar las tareas. Revisá tu conexión.')
       }
     )
 
@@ -72,6 +75,7 @@ const TasksScreen = ({ navigation }: Props) => {
           'Error al actualizar tarea:',
           error
         )
+        Alert.alert('Error', 'No se pudo actualizar la tarea.')
       }
     },
     [tasks]

@@ -1,6 +1,7 @@
 import React from 'react'
 
 import {
+  Alert,
   Platform,
   ScrollView,
   StyleSheet,
@@ -96,6 +97,7 @@ export default function TaskDetailScreen({
         'Error al actualizar tarea:',
         error
       )
+      Alert.alert('Error', 'No se pudo actualizar la tarea.')
     }
   }
 
@@ -109,6 +111,7 @@ export default function TaskDetailScreen({
       'Error al eliminar tarea:',
       error
     )
+    Alert.alert('Error', 'No se pudo eliminar la tarea.')
   }
 }
 

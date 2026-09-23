@@ -21,13 +21,14 @@ const LoginScreen = ({ navigation }: Props) => {
   const [loading, setLoading] = useState (false)
 
   const handleLogin = async () => {
-    setLoading(true)
     setError('')
 
     if (!email.trim() || !password) {
       setError('Completá email y contraseña')
       return
     }
+
+    setLoading(true)
 
     try {
       await signIn(email.trim(), password)

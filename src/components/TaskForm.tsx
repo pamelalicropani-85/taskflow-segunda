@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 
 import {
+  Alert,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -95,6 +96,7 @@ export default function TaskForm() {
         'Error al crear tarea:',
         error
       )
+      Alert.alert('Error', 'No se pudo crear la tarea.')
     }
   }
 

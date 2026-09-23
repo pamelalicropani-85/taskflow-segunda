@@ -66,6 +66,7 @@ const ProfileScreen = () => {
         'Error al cerrar sesión:',
         error
       )
+      Alert.alert('Error', 'No se pudo cerrar la sesión.')
     }
   }
 
